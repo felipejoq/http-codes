@@ -4,16 +4,16 @@
 
 ### **The Ultimate HTTP Status Code Playground**
 
-[![Live Demo](https://img.shields.io/badge/🔗%20Live%20Demo-http.uncodigo.com-00C853?style=for-the-badge&logo=google-chrome&logoColor=white)](https://http.uncodigo.com)
-[![API Status](https://img.shields.io/badge/API-Online-00C853?style=for-the-badge&logo=server&logoColor=white)](https://http.uncodigo.com/http/200)
-[![Rate Limit](https://img.shields.io/badge/Rate%20Limit-100%2Fmin-blue?style=for-the-badge&logo=fastapi&logoColor=white)](https://http.uncodigo.com)
+[![Live Demo](https://img.shields.io/badge/🔗%20Live%20Demo-codes.uncodigo.com-00C853?style=for-the-badge&logo=google-chrome&logoColor=white)](https://codes.uncodigo.com)
+[![API Status](https://img.shields.io/badge/API-Online-00C853?style=for-the-badge&logo=server&logoColor=white)](https://codes.uncodigo.com/http/200)
+[![Rate Limit](https://img.shields.io/badge/Rate%20Limit-100%2Fmin-blue?style=for-the-badge&logo=fastapi&logoColor=white)](https://codes.uncodigo.com)
 
 <br>
 
-[![Astro](https://img.shields.io/badge/Astro-6.0-BC52EE?style=flat-square&logo=astro&logoColor=white)](https://astro.build)
-[![Tailwind](https://img.shields.io/badge/Tailwind-4.0-38BDF8?style=flat-square&logo=tailwindcss&logoColor=white)](https://tailwindcss.com)
-[![TypeScript](https://img.shields.io/badge/TypeScript-5.0-3178C6?style=flat-square&logo=typescript&logoColor=white)](https://typescriptlang.org)
-[![Node.js](https://img.shields.io/badge/Node.js-22+-339933?style=flat-square&logo=node.js&logoColor=white)](https://nodejs.org)
+[![Astro](https://img.shields.io/badge/Astro-7.5-BC52EE?style=flat-square&logo=astro&logoColor=white)](https://astro.build)
+[![Tailwind](https://img.shields.io/badge/Tailwind-4.3-38BDF8?style=flat-square&logo=tailwindcss&logoColor=white)](https://tailwindcss.com)
+[![TypeScript](https://img.shields.io/badge/TypeScript-6.0-3178C6?style=flat-square&logo=typescript&logoColor=white)](https://typescriptlang.org)
+[![Node.js](https://img.shields.io/badge/Node.js-22.24-339933?style=flat-square&logo=node.js&logoColor=white)](https://nodejs.org)
 
 <br>
 
@@ -23,7 +23,7 @@
 
 **🚀 Test any HTTP status code instantly. Free. Open Source. No signup required.**
 
-[🌐 Try it Now](https://http.uncodigo.com) · [📚 API Docs](https://http.uncodigo.com/docs) · [💻 Self-Host](#self-hosting)
+[🌐 Try it Now](https://codes.uncodigo.com) · [📚 API Docs](https://codes.uncodigo.com/docs) · [💻 Self-Host](#self-hosting)
 
 </div>
 
@@ -47,7 +47,7 @@
 
 | Feature | Description |
 |---------|-------------|
-| **📊 75+ Status Codes** | From 100 Continue to 599 Network Connect Timeout — including nginx, Cloudflare, and AWS-specific codes |
+| **📊 69 Status Codes** | From 100 Continue to 599 Network Connect Timeout — including nginx, Cloudflare, and AWS-specific codes |
 | **⚡ Instant API** | Test any HTTP status with a simple `curl` request |
 | **🎨 Beautiful UI** | Modern, responsive design with dark/light mode |
 | **🔍 Smart Search** | Find codes by number, name, or description (`/` to focus) |
@@ -61,7 +61,7 @@
 | **⏱️ Delays** | Simulate slow responses (`?delay=5000`) |
 | **📝 Custom Body** | Return any content you want (`?body=Hello`) |
 | **🔄 Redirects** | Test 3xx flows with custom destinations |
-| **🎭 Custom Headers** | Add any headers to responses |
+| **🎭 Custom Headers** | Add custom headers to responses |
 | **🚦 Rate Limiting** | Built-in protection with clear headers |
 | **🌐 CORS Enabled** | Use from any origin, any framework |
 
@@ -73,41 +73,41 @@
 
 ```bash
 # Test a 200 OK
-curl https://http.uncodigo.com/http/200
+curl https://codes.uncodigo.com/http/200
 
 # Get a 404 Not Found with JSON metadata
-curl https://http.uncodigo.com/http/404
+curl https://codes.uncodigo.com/http/404
 
 # Simulate a slow API (5 second delay)
-curl "https://http.uncodigo.com/http/200?delay=5000"
+curl "https://codes.uncodigo.com/http/200?delay=5000"
 
 # Custom response body
-curl "https://http.uncodigo.com/http/200?body=Hello%20World"
+curl "https://codes.uncodigo.com/http/200?body=Hello%20World"
 
 # Test redirects without following them
-curl -I "https://http.uncodigo.com/http/302?redirect_to=https://example.com"
+curl -I "https://codes.uncodigo.com/http/302?redirect_to=https://example.com"
 ```
 
 ### 🎨 Advanced Examples
 
 ```bash
 # Return custom JSON
-curl "https://http.uncodigo.com/http/200?body=%7B%22status%22%3A%22success%22%7D&content_type=application/json"
+curl "https://codes.uncodigo.com/http/200?body=%7B%22status%22%3A%22success%22%7D&content_type=application/json"
 
 # Return HTML
-curl "https://http.uncodigo.com/http/200?body=%3Ch1%3EHello%3C%2Fh1%3E&content_type=text/html"
+curl "https://codes.uncodigo.com/http/200?body=%3Ch1%3EHello%3C%2Fh1%3E&content_type=text/html"
 
 # Add custom headers
-curl "https://http.uncodigo.com/http/200?headers=%7B%22X-Request-ID%22%3A%22123%22%7D"
+curl "https://codes.uncodigo.com/http/200?headers=%7B%22X-Request-ID%22%3A%22123%22%7D"
 
 # View redirect info without redirecting
-curl "https://http.uncodigo.com/http/302?redirect_to=https://example.com&no_redirect"
+curl "https://codes.uncodigo.com/http/302?redirect_to=https://example.com&no_redirect"
 
 # Test rate limiting behavior
-curl -i "https://http.uncodigo.com/http/429?retry_after=60"
+curl -i "https://codes.uncodigo.com/http/429?retry_after=60"
 
 # Custom 404 message
-curl "https://http.uncodigo.com/http/404?body=Custom%20error%20message"
+curl "https://codes.uncodigo.com/http/404?body=Custom%20error%20message"
 ```
 
 ---
@@ -117,7 +117,7 @@ curl "https://http.uncodigo.com/http/404?body=Custom%20error%20message"
 ### 🌐 Base URL
 
 ```
-https://http.uncodigo.com
+https://codes.uncodigo.com
 ```
 
 ### 🔌 Endpoints
@@ -145,6 +145,11 @@ https://http.uncodigo.com
 | `retry_after` | `number` | Retry-After header value | `?retry_after=60` |
 | `allow` | `string` | Allowed methods for 405 | `?allow=GET,POST` |
 
+Responses that echo request data use `Cache-Control: no-store`. Use test values only.
+Custom content runs in a browser sandbox. The `headers` option ignores
+`Cache-Control`, `Clear-Site-Data`, `Connection`, `Content-Length`, `Content-Security-Policy`,
+`Set-Cookie`, `Strict-Transport-Security`, `Transfer-Encoding` and `X-Content-Type-Options`.
+
 ### 📤 Response Format
 
 ```json
@@ -155,10 +160,10 @@ https://http.uncodigo.com
   "spec": "RFC 9110, Section 15.5.5",
   "request": {
     "method": "GET",
-    "url": "https://http.uncodigo.com/http/404",
+    "url": "https://codes.uncodigo.com/http/404",
     "headers": {
       "accept": "*/*",
-      "host": "http.uncodigo.com"
+      "host": "codes.uncodigo.com"
     }
   }
 }
@@ -217,18 +222,18 @@ When exceeded (HTTP 429):
 
 ```typescript
 // Test error handling
-const response = await fetch('https://http.uncodigo.com/http/500');
+const response = await fetch('https://codes.uncodigo.com/http/500');
 console.log(response.status); // 500
 const data = await response.json();
 
 // With custom body
 const custom = await fetch(
-  'https://http.uncodigo.com/http/200?body=Custom%20Response'
+  'https://codes.uncodigo.com/http/200?body=Custom%20Response'
 );
 
 // Test redirect handling
 const redirect = await fetch(
-  'https://http.uncodigo.com/http/302?redirect_to=/test'
+  'https://codes.uncodigo.com/http/302?redirect_to=/test'
 );
 console.log(redirect.headers.get('Location')); // /test
 ```
@@ -241,19 +246,19 @@ console.log(redirect.headers.get('Location')); // /test
 import requests
 
 # Test status codes
-response = requests.get('https://http.uncodigo.com/http/418')
+response = requests.get('https://codes.uncodigo.com/http/418')
 print(response.status_code)  # 418
 print(response.json())
 
 # With parameters
 response = requests.get(
-    'https://http.uncodigo.com/http/200',
+    'https://codes.uncodigo.com/http/200',
     params={'delay': 1000, 'body': 'Hello'}
 )
 
 # Custom headers
 response = requests.get(
-    'https://http.uncodigo.com/http/200',
+    'https://codes.uncodigo.com/http/200',
     params={'headers': '{"X-Custom":"value"}'}
 )
 print(response.headers['X-Custom'])  # value
@@ -274,7 +279,7 @@ import (
 
 func main() {
     // Test status code
-    resp, err := http.Get("https://http.uncodigo.com/http/404")
+    resp, err := http.Get("https://codes.uncodigo.com/http/404")
     if err != nil {
         panic(err)
     }
@@ -295,7 +300,7 @@ use reqwest;
 
 #[tokio::main]
 async fn main() -> Result<(), Box<dyn std::error::Error>> {
-    let resp = reqwest::get("https://http.uncodigo.com/http/200")
+    let resp = reqwest::get("https://codes.uncodigo.com/http/200")
         .await?;
     
     println!("Status: {}", resp.status());
@@ -310,19 +315,19 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
 
 ```bash
 # Basic usage
-curl https://http.uncodigo.com/http/200
+curl https://codes.uncodigo.com/http/200
 
 # With delay
-curl "https://http.uncodigo.com/http/200?delay=3000"
+curl "https://codes.uncodigo.com/http/200?delay=3000"
 
 # Custom body
-curl "https://http.uncodigo.com/http/200?body=Hello%20World"
+curl "https://codes.uncodigo.com/http/200?body=Hello%20World"
 
 # Custom JSON
-curl "https://http.uncodigo.com/http/200?body=%7B%22key%22%3A%22value%22%7D"
+curl "https://codes.uncodigo.com/http/200?body=%7B%22key%22%3A%22value%22%7D"
 
 # Check headers only
-curl -I "https://http.uncodigo.com/http/301?redirect_to=/test"
+curl -I "https://codes.uncodigo.com/http/301?redirect_to=/test"
 ```
 </details>
 
@@ -369,55 +374,52 @@ docker run -p 3000:3000 httpecho/httpecho:latest
    - Port: `3000`
 3. **Deploy!**
 
-### ☁️ Deploy to Cloudflare Pages
+### Node.js standalone server
 
-```bash
-# Clone and setup
-git clone https://github.com/felipejoq/http-codes.git
-cd http-codes
-npm install
-
-# Build and deploy
-npm run build
-npx wrangler pages deploy dist
-```
+Build with `npm ci && npm run build` and run `npm start`. Set `HOST` and `PORT`
+for your deployment. The API requires the Node server alongside the static pages.
 
 ### 📋 Prerequisites
 
-- Node.js >= 22.12
+- Node.js >= 22.23.4 (tested with 22.24.0)
 - npm >= 10
 
 ### 🔧 Local Development
 
 ```bash
 # Clone repository
-git clone https://github.com/yourusername/httpecho.git
-cd httpecho
+git clone https://github.com/felipejoq/http-codes.git
+cd http-codes
 
-# Install dependencies
-npm install
+# Install locked dependencies
+npm ci
 
 # Start dev server
 npm run dev
 
-# Build for production
-npm run build
+# Check types, build and exercise the local server
+npm run check
+npm test
+npm audit
 
-# Preview production build
-npm run preview
+# Serve the build locally
+npm start
 ```
 
 ---
+
+The npm overrides keep SVGO and Tailwind Typography on patched CSS parsers.
+Recheck both overrides when upgrading those packages.
 
 ## 🏗️ Tech Stack
 
 | Layer | Technology | Purpose |
 |-------|------------|---------|
-| **Framework** | [Astro](https://astro.build) v6 | Static site + SSR API |
+| **Framework** | [Astro](https://astro.build) v7 | Static site + SSR API |
 | **Styling** | [Tailwind CSS](https://tailwindcss.com) v4 | Utility-first CSS |
 | **Language** | [TypeScript](https://typescriptlang.org) | Type safety |
 | **Adapter** | [@astrojs/node](https://docs.astro.build/en/guides/integrations-guide/node/) | Node.js deployment |
-| **Runtime** | Node.js 22+ | Server runtime |
+| **Runtime** | Node.js >= 22.23.4 | Server runtime |
 | **Platform** | [Dokploy](https://dokploy.com) / [Railpack](https://railpack.com) | Container deployment |
 
 ### 📁 Project Structure
@@ -431,7 +433,7 @@ src/
 │   ├── CopyButton.astro # Clipboard copy
 │   └── TryIt.astro      # Interactive API tester
 ├── data/
-│   └── http-codes.ts    # 75+ HTTP codes database
+│   └── http-codes.ts    # 69 HTTP codes database
 ├── layouts/
 │   └── BaseLayout.astro # HTML shell + SEO
 ├── pages/
@@ -449,7 +451,7 @@ src/
 
 ## 🗺️ Roadmap
 
-- [x] 75+ HTTP status codes
+- [x] 69 HTTP status codes
 - [x] Custom response bodies
 - [x] Custom headers
 - [x] Redirect handling
@@ -496,6 +498,6 @@ Distributed under the MIT License. See `LICENSE` for more information.
 
 **Made with ❤️ by [Felipe](https://uncodigo.com)**
 
-[🌐 http.uncodigo.com](https://http.uncodigo.com) · [⭐ Star this repo](https://github.com/felipejoq/http-codes) · [🐛 Report Bug](https://github.com/felipejoq/http-codes/issues)
+[🌐 codes.uncodigo.com](https://codes.uncodigo.com) · [⭐ Star this repo](https://github.com/felipejoq/http-codes) · [🐛 Report Bug](https://github.com/felipejoq/http-codes/issues)
 
 </div>

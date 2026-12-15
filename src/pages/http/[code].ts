@@ -4,6 +4,13 @@ import { checkRateLimit, getClientIP } from '../../lib/rate-limit';
 
 export const prerender = false;
 
+// Custom responses must not change site state, framing or browser isolation.
+const RESERVED_HEADERS = new Set([
+  'cache-control', 'clear-site-data', 'connection', 'content-length',
+  'content-security-policy', 'set-cookie', 'strict-transport-security',
+  'transfer-encoding', 'x-content-type-options'
+]);
+
 const MAX_DELAY = 30000; // 30 seconds max delay
 
 // Rate limit config: 100 requests per minute per IP
@@ -149,14 +156,13 @@ async function handleRequest(codeParam: string | undefined, request: Request, si
   headers.set('Access-Control-Allow-Methods', 'GET, POST, PUT, DELETE, PATCH, HEAD, OPTIONS');
   headers.set('Access-Control-Allow-Headers', '*');
   
-  // Add cache headers for standard responses without customization
-  const hasCustomization = customBody !== null || customHeadersJson || redirectTo !== null || retryAfter || allow || delay > 0;
-  if (!hasCustomization) {
-    headers.set('Cache-Control', 'public, max-age=3600');
-  } else {
-    headers.set('Cache-Control', 'no-store');
+  // Echoed request headers and rate limits belong to one client only.
+  headers.set('Cache-Control', 'no-store');
+  if (customBody !== null || customHeadersJson || url.searchParams.has('content_type')) {
+    headers.set('Content-Security-Policy', "sandbox; default-src 'none'");
+    headers.set('X-Content-Type-Options', 'nosniff');
   }
-  
+
   // Add code-specific headers
   if (httpCode?.headers) {
     for (const header of httpCode.headers) {
@@ -180,7 +186,7 @@ async function handleRequest(codeParam: string | undefined, request: Request, si
       headers.set('Location', locationValue);
       
       // For 3xx responses, we typically don't want a body, but if user specified one, include it
-      if (customBody !== null) {
+      if (customBody !== null && code !== 304) {
         return new Response(customBody, { status: code, headers });
       }
       
@@ -219,7 +225,9 @@ async function handleRequest(codeParam: string | undefined, request: Request, si
     try {
       const customHeaders = JSON.parse(decodeURIComponent(customHeadersJson));
       for (const [key, value] of Object.entries(customHeaders)) {
-        headers.set(key, String(value));
+        if (!RESERVED_HEADERS.has(key.toLowerCase())) {
+          headers.set(key, String(value));
+        }
       }
     } catch {
       // Ignore invalid JSON
@@ -287,8 +295,8 @@ async function handleRequest(codeParam: string | undefined, request: Request, si
     return new Response(body, { status: 200, headers });
   }
 
-  // Handle 204 No Content and similar - no body
-  if (code === 204 || code === 304) {
+  // No Content and Reset Content must not carry a response body.
+  if (code === 204 || code === 205) {
     return new Response(null, { status: code, headers });
   }
 
