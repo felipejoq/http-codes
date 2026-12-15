@@ -1,103 +1,77 @@
 ---
-import { type HTTPCode } from '../data/http-codes';
-
-interface Props {
-  code: HTTPCode;
-}
-
-const { code } = Astro.props;
+import type { HTTPCode } from '../data/http-codes';
+import CopyButton from './CopyButton.astro';
+interface Props { code: HTTPCode; showDetails?: boolean; }
+const { code, showDetails } = Astro.props;
+const path = '/http/' + code.code;
+const example = { code: code.code, name: code.name, description: code.description };
 ---
-
-<div class="rounded-xl border border-(--color-border) bg-(--color-card) shadow-sm dark:shadow-none overflow-hidden">
-  <div class="px-5 py-4 border-b border-(--color-border) flex items-center justify-between">
-    <h3 class="font-semibold flex items-center gap-2">
-      <svg class="w-5 h-5 text-blue-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" />
-        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-      </svg>
-      Try It
-    </h3>
-    <button 
-      id="try-it-btn"
-      class="px-4 py-2 bg-blue-500 hover:bg-blue-600 text-white text-sm font-medium rounded-lg transition-colors flex items-center gap-2"
-    >
-      <span>Send Request</span>
-      <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
-      </svg>
+<section id="playground" aria-label="API playground" tabindex="-1" data-example={JSON.stringify(example)}>
+  <header>
+    <h2>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" width="23" height="23" aria-hidden="true"><path d="m4 6 6 6-6 6m9 0h7"/></svg>
+      API playground
+    </h2>
+    <a href="/docs">API docs ↗</a>
+  </header>
+  <div class="request">
+    <span>GET</span>
+    <code id="endpoint">{path}</code>
+    <button id="try-it-btn" aria-label="Send request">
+      <svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M3 2q0-1.2 1.2-.6l10 6q1 .6 0 1.2l-10 6Q3 15.2 3 14z"/></svg>
+      <span>Send</span>
     </button>
   </div>
-  
-  <div class="p-5 space-y-4">
-    <!-- URL Display -->
-    <div>
-      <label class="text-xs font-medium text-(--color-muted) uppercase tracking-wider mb-2 block">Request URL</label>
-      <div class="flex items-center gap-2">
-        <code class="flex-1 px-3 py-2 bg-(--color-code-bg) rounded-lg text-sm font-mono border border-(--color-border) overflow-x-auto">
-          GET /http/{code.code}
-        </code>
-      </div>
-    </div>
-    
-    <!-- Response -->
-    <div>
-      <label class="text-xs font-medium text-(--color-muted) uppercase tracking-wider mb-2 block">Response</label>
-      <div id="try-it-response" class="relative">
-        <pre class="text-sm font-mono text-(--color-muted)">Click "Send Request" to see the response...</pre>
-      </div>
-    </div>
+  <div class="views">
+    <button id="body-tab" aria-pressed="true">Body</button>
+    <button id="headers-tab" aria-pressed="false" disabled>Headers</button>
+    <output id="response-state">Example</output>
+    <CopyButton text="" />
   </div>
-</div>
+  <div id="try-it-response"><pre id="response-body" tabindex="0" aria-label="Response body">{JSON.stringify(example, null, 2)}</pre></div>
+  <footer>
+    <span id="selected">{code.code} {code.name}</span>
+    {showDetails ? <a id="details" href={'/codes/' + code.code}>View details</a> : <span>GET preview</span>}
+  </footer>
+</section>
 
-<script define:vars={{ code: code.code }}>
-  const btn = document.getElementById('try-it-btn');
-  const responseContainer = document.querySelector('#try-it-response pre');
-  
-  btn?.addEventListener('click', async () => {
-    if (!responseContainer) return;
-    
-    // Loading state
-    btn.disabled = true;
-    btn.innerHTML = `
-      <svg class="animate-spin w-4 h-4" fill="none" viewBox="0 0 24 24">
-        <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
-        <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
-      </svg>
-      <span>Sending...</span>
-    `;
-    responseContainer.textContent = 'Loading...';
-    
-    try {
-      const start = performance.now();
-      const res = await fetch(`/http/${code}?no_redirect`);
-      const latency = Math.round(performance.now() - start);
-      
-      const contentType = res.headers.get('content-type');
-      const text = await res.text();
-      const body = text && contentType?.includes('application/json') ? JSON.parse(text) : text;
-
-      const headers = Object.fromEntries(res.headers.entries());
-      const originalStatus = res.headers.get('x-original-status');
-
-      const responseData = {
-        status: originalStatus ? parseInt(originalStatus) : res.status,
-        statusText: res.statusText,
-        latency: `${latency}ms`,
-        headers,
-        body
-      };
-      
-      responseContainer.textContent = JSON.stringify(responseData, null, 2);
-    } catch (err) {
-      responseContainer.textContent = `Error: ${err.message}`;
-    } finally {
-      btn.disabled = false;
-      btn.innerHTML = `
-        <span>Send Request</span>
-        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
-        </svg>
-      `;
-    }
-  });
+<script>
+  import { initPlayground } from '../lib/playground';
+  initPlayground();
 </script>
+
+<style>
+  #playground { --accent: #bdaaff; background: #201e36; color: #f6f5ff; border-radius: 19px; min-width: 0; overflow: hidden; box-shadow: 0 10px 24px #28186e10; }
+  :global(.dark) #playground { border: 1px solid #4b4767; }
+  header, h2, footer, .request, .views, #try-it-btn { display: flex; align-items: center; }
+  header, footer { justify-content: space-between; gap: 12px; padding: 22px 25px; }
+  h2 { font-size: 1.25rem; gap: 10px; letter-spacing: -.025em; }
+  h2 svg { color: #b69bff; }
+  a { color: #c6b6ff; font-size: .88rem; font-weight: 600; white-space: nowrap; }
+  a:hover { text-decoration: underline; }
+  .request { margin: 0 24px; border: 1px solid #4a4664; padding: 5px 5px 5px 16px; background: #302e48; border-radius: 11px; gap: 14px; }
+  .request > span { font-size: .85rem; font-weight: 750; color: #7cedc3; }
+  #endpoint { flex: 1; font-size: .94rem; background: transparent; color: inherit; padding: 0; }
+  #try-it-btn { gap: 8px; padding: 10px 18px; background: #7249ed; color: white; font-size: 15px; font-weight: 650; border-radius: 7px; }
+  #try-it-btn:hover { background: #6035dc; }
+  .views { margin: 12px 24px 0; gap: 18px; font-size: .9rem; border-bottom: 1px solid #44415d; color: #bbb8d3; }
+  .views > button { padding-block: 12px; font-weight: 600; }
+  .views > button[aria-pressed=true] { color: white; box-shadow: inset 0 -2px #b59aff; }
+  .views > button:disabled { cursor: default; }
+  output { margin-left: auto; font-size: .8rem; color: #c9c7de; }
+  pre { margin: 0; padding: 20px 26px; min-height: 204px; max-height: 385px; color: #dcd8f3; background: transparent; white-space: pre-wrap; overflow-wrap: anywhere; font-size: .88rem; line-height: 1.75; }
+  pre:focus-visible { outline-offset: -4px; }
+  pre :global(.key) { color: #c7afff; }
+  pre :global(.string) { color: #91e7ca; }
+  pre :global(.number) { color: #ffc784; }
+  footer { border-top: 1px solid #403e57; color: #d6d4ef; font-size: .9rem; padding-block: 16px; }
+  @media(max-width: 500px) {
+    header,footer,pre { padding-inline: 16px; }
+    .views,.request { margin-inline: 14px; gap: 9px; }
+    .request { padding-left: 10px; }
+    #try-it-btn { padding: 9px 12px; }
+    h2 { font-size: 1.05rem; gap: 4px; }
+    output { font-size: .73rem; }
+    .views :global(.copy-button span) { position:absolute; width:1px; height:1px; overflow:hidden; }
+  }
+</style>

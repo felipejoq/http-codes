@@ -31,3 +31,7 @@ pnpm-debug.log*
 
 # OS files
 Thumbs.db
+
+# Browser test artifacts
+/test-results/
+/playwright-report/

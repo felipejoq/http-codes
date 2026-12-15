@@ -1,45 +1,26 @@
 ---
-const navItems = [
-  { label: 'Codes', href: '/codes' },
-  { label: 'API', href: '/docs' },
+import Brand from './Brand.astro';
+
+const links = [
+  { label: 'Home', href: '/' },
+  { label: 'Status codes', href: '/codes' },
+  { label: 'API docs', href: '/docs' },
 ];
-
-const currentPath = Astro.url.pathname;
+const current = Astro.url.pathname;
+const active = (href: string) => href === '/' ? current === href : current.startsWith(href);
 ---
-
-<header class="sticky top-0 z-40 w-full border-b border-(--color-border) bg-(--color-bg)/80 backdrop-blur-md">
-  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-    <div class="flex h-16 items-center justify-between">
-      <!-- Logo -->
-      <a href="/" class="flex items-center gap-2 group">
-        <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center text-white font-bold text-lg group-hover:scale-105 transition-transform">
-          H
-        </div>
-        <span class="font-bold text-xl hidden sm:block">HTTP Echo</span>
-      </a>
-      
-      <!-- Navigation -->
-      <nav class="hidden md:flex items-center gap-1">
-        {navItems.map(item => (
-          <a
-            href={item.href}
-            class={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
-              currentPath.startsWith(item.href)
-                ? 'bg-blue-500/10 text-blue-600 dark:text-blue-400'
-                : 'hover:bg-(--color-card) text-(--color-muted) hover:text-(--color-text)'
-            }`}
-          >
-            {item.label}
-          </a>
-        ))}
+<header class="sticky top-0 z-40 border-b border-(--color-border) bg-(--color-card)">
+  <div class="shell">
+    <div class="flex items-center justify-between h-18">
+      <Brand />
+      <nav class="hidden md:flex h-full gap-9" aria-label="Main">
+        {links.map(({ label, href }) => <a href={href} aria-current={active(href) ? 'page' : undefined}>{label}</a>)}
       </nav>
-      
-      <!-- Right side -->
       <div class="flex items-center gap-2">
         <!-- Theme toggle -->
         <button
           id="theme-toggle"
-          class="p-2 rounded-lg hover:bg-(--color-card) transition-colors"
+          class="p-2 rounded-lg hover:bg-(--soft) transition-colors"
           aria-label="Toggle theme"
         >
           <svg id="sun-icon" class="w-5 h-5 hidden dark:block" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -55,7 +36,7 @@ const currentPath = Astro.url.pathname;
           href="https://github.com/felipejoq/http-codes"
           target="_blank"
           rel="noopener noreferrer"
-          class="p-2 rounded-lg hover:bg-(--color-card) transition-colors"
+          class="hidden sm:inline-flex p-2 rounded-lg hover:bg-(--soft) transition-colors"
           aria-label="GitHub repository"
         >
           <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
@@ -66,8 +47,8 @@ const currentPath = Astro.url.pathname;
         <!-- Mobile menu button -->
         <button
           id="mobile-menu-button"
-          class="md:hidden p-2 rounded-lg hover:bg-(--color-card) transition-colors"
-          aria-label="Toggle menu"
+          class="md:hidden p-2 rounded-lg hover:bg-(--soft) transition-colors"
+          aria-label="Toggle menu" aria-expanded="false" aria-controls="mobile-menu"
         >
           <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
@@ -76,41 +57,34 @@ const currentPath = Astro.url.pathname;
       </div>
     </div>
     
-    <!-- Mobile menu -->
-    <div id="mobile-menu" class="hidden md:hidden pb-4">
-      <nav class="flex flex-col gap-1">
-        {navItems.map(item => (
-          <a
-            href={item.href}
-            class={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
-              currentPath.startsWith(item.href)
-                ? 'bg-blue-500/10 text-blue-600 dark:text-blue-400'
-                : 'hover:bg-(--color-card) text-(--color-muted) hover:text-(--color-text)'
-            }`}
-          >
-            {item.label}
-          </a>
-        ))}
-      </nav>
-    </div>
+    <nav id="mobile-menu" class="hidden md:hidden pb-4" aria-label="Mobile">
+      {links.map(({ label, href }) => <a href={href} aria-current={active(href) ? 'page' : undefined}>{label}</a>)}
+      <a href="https://github.com/felipejoq/http-codes">GitHub</a>
+    </nav>
   </div>
 </header>
-
 <script>
-  // Theme toggle
-  const themeToggle = document.getElementById('theme-toggle');
-  const html = document.documentElement;
-  
-  themeToggle?.addEventListener('click', () => {
-    const isDark = html.classList.toggle('dark');
-    localStorage.setItem('theme', isDark ? 'dark' : 'light');
+  const root = document.documentElement;
+  const themeToggle = document.getElementById('theme-toggle')!;
+  themeToggle.addEventListener('click', () => {
+    const dark = root.classList.toggle('dark');
+    try { localStorage.setItem('theme', dark ? 'dark' : 'light'); } catch { /* Storage is optional. */ }
   });
-  
-  // Mobile menu toggle
-  const mobileMenuButton = document.getElementById('mobile-menu-button');
-  const mobileMenu = document.getElementById('mobile-menu');
-  
-  mobileMenuButton?.addEventListener('click', () => {
-    mobileMenu?.classList.toggle('hidden');
+  const toggle = document.getElementById('mobile-menu-button')!;
+  const menu = document.getElementById('mobile-menu')!;
+  function toggleMenu() {
+    toggle.setAttribute('aria-expanded', String(!menu.classList.toggle('hidden')));
+  }
+  toggle.addEventListener('click', toggleMenu);
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && !menu.classList.contains('hidden')) {
+      toggleMenu();
+      toggle.focus();
+    }
   });
 </script>
+<style>
+  nav a { display: flex; align-items: center; color: var(--color-muted); font-weight: 600; font-size: 15px; padding: 10px 0; }
+  nav a:hover, nav [aria-current] { color: var(--accent); }
+  @media(min-width: 768px) { nav [aria-current] { box-shadow: inset 0 -3px var(--accent); } }
+</style>
