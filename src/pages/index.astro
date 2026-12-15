@@ -5,239 +5,132 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import SearchBar from '../components/SearchBar.astro';
-import { httpCodes, categoryConfig, type HTTPCategory } from '../data/http-codes';
+import Monitor from '../components/Monitor.astro';
+import TryIt from '../components/TryIt.astro';
+import { categoryConfig, httpCodes, getHTTPCode } from '../data/http-codes';
 
-const title = 'HTTP Echo — Complete HTTP Status Code Reference & Testing API';
-const description = 'Learn about every HTTP status code. Test any HTTP status with our free API. Fast, developer-friendly, and always available.';
-
-const stats = [
-  { label: 'Status Codes', value: httpCodes.length },
-  { label: 'Categories', value: 5 },
-  { label: 'Free API', value: '100%' },
-];
-
-const siteUrl = Astro.site?.origin || '';
-
-const quickStartCode = `curl ${siteUrl}/http/404
-
-# Or with custom options
-curl "${siteUrl}/http/200?delay=1000"`;
-
-const categories: HTTPCategory[] = ['informational', 'success', 'redirection', 'client_error', 'server_error'];
-
-// Featured codes
-const featuredCodes = [
-  httpCodes.find(c => c.code === 200),
-  httpCodes.find(c => c.code === 404),
-  httpCodes.find(c => c.code === 500),
-  httpCodes.find(c => c.code === 418),
-].filter(Boolean);
+const popular = [200, 201, 301, 400, 401, 403, 404, 418, 429, 500, 503];
+const codes = [...httpCodes].sort((a,b) => a.code - b.code);
 ---
-
-<BaseLayout title={title} description={description}>
+<BaseLayout title="HTTP Echo — HTTP status codes and testing API" description="Find HTTP status codes, explore examples and test real responses with a free API.">
   <Header slot="header" />
-  
-  <!-- Hero Section -->
-  <section class="relative overflow-hidden">
-    <div class="absolute inset-0 bg-gradient-to-br from-blue-500/10 via-purple-500/8 to-pink-500/8 dark:from-blue-500/10 dark:via-purple-500/10 dark:to-pink-500/10"></div>
-    
-    <div class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-20 lg:py-32">
-      <div class="text-center max-w-3xl mx-auto">
-        <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-blue-500/10 text-blue-600 dark:text-blue-400 text-sm font-medium mb-6">
-          <span class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span>
-          API is online and free to use
-        </div>
-        
-        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight mb-6">
-          HTTP Status Codes
-          <span class="block text-transparent bg-clip-text bg-gradient-to-r from-blue-500 to-purple-600">
-            Reference & API
-          </span>
-        </h1>
-        
-        <div class="prose dark:prose-invert prose-lg sm:prose-xl max-w-2xl mx-auto mb-10">
-          <p>
-            Complete documentation of all HTTP status codes with a free testing API.
-            Learn, test, and build with confidence.
-          </p>
-        </div>
-        
-        <!-- Search -->
-        <div class="max-w-xl mx-auto mb-8">
-          <form action="/codes" method="get">
-            <SearchBar placeholder="Search HTTP codes (e.g., 404, Not Found)..." />
-          </form>
-        </div>
-        
-        <!-- CTA Buttons -->
-        <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
-          <a 
-            href="/codes"
-            class="w-full sm:w-auto px-6 py-3 bg-blue-500 hover:bg-blue-600 text-white font-medium rounded-xl transition-colors flex items-center justify-center gap-2"
-          >
-            Browse Codes
-            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
-            </svg>
-          </a>
-          <a 
-            href="/docs"
-            class="w-full sm:w-auto px-6 py-3 border border-(--color-border) hover:bg-(--color-card) font-medium rounded-xl transition-colors flex items-center justify-center gap-2"
-          >
-            API Documentation
-          </a>
-        </div>
+  <div class="hero">
+    <div class="shell hero-inner">
+      <div>
+        <h1>HTTP status codes</h1>
+        <p>Look up a status code and test real HTTP responses with a free, no-signup API.</p>
+        <form action="/codes" role="search">
+          <SearchBar />
+        </form>
       </div>
+      <div class="art"><Monitor /></div>
     </div>
-  </section>
-  
-  <!-- Categories Section -->
-  <section class="py-16 border-t border-(--color-border)">
-    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-      <h2 class="text-2xl font-bold text-center mb-12">Browse by Category</h2>
-      
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
-        {categories.map(category => {
-          const config = categoryConfig[category];
-          const count = httpCodes.filter(c => c.category === category).length;
-          return (
-            <a
-              href={`/codes#${category}`}
-              class={`group p-6 rounded-xl border border-(--color-border) bg-(--color-card) shadow-sm dark:shadow-none hover:border-(--color-muted)/50 transition-all text-center`}
-            >
-              <div class={`w-12 h-12 rounded-lg ${config.bgColor} ${config.borderColor} border flex items-center justify-center text-2xl mx-auto mb-3 group-hover:scale-110 transition-transform`}>
-                {config.icon}
-              </div>
-              <h3 class="font-semibold mb-1">{config.label}</h3>
-              <p class="text-sm text-(--color-muted)">{count} codes</p>
-            </a>
-          );
-        })}
+  </div>
+  <div class="shell workbench">
+    <section id="explore" aria-label="Status code explorer">
+      <div class="section-title">
+        <h2 id="list-title">Explore codes</h2>
+        <a href="/codes" class="link">View all {codes.length} codes</a>
       </div>
-    </div>
-  </section>
-  
-  <!-- Quick Start Section -->
-  <section class="py-16 border-t border-(--color-border) bg-(--color-card)">
-    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-      <div class="grid lg:grid-cols-2 gap-12 items-center">
-        <div>
-          <h2 class="text-3xl font-bold mb-4">Quick Start</h2>
-          <p class="text-(--color-muted) mb-8">
-            Test any HTTP status code with a simple request. Our API returns the exact status code 
-            you request, along with useful metadata.
-          </p>
-          
-          <div class="space-y-4">
-            <div class="flex items-start gap-4">
-              <div class="w-8 h-8 rounded-lg bg-blue-500/10 text-blue-600 dark:text-blue-400 flex items-center justify-center font-bold text-sm">1</div>
-              <div>
-                <h3 class="font-semibold mb-1">Make a request</h3>
-                <p class="text-sm text-(--color-muted)">Use curl, HTTPie, or any HTTP client</p>
-              </div>
-            </div>
-            <div class="flex items-start gap-4">
-              <div class="w-8 h-8 rounded-lg bg-blue-500/10 text-blue-600 dark:text-blue-400 flex items-center justify-center font-bold text-sm">2</div>
-              <div>
-                <h3 class="font-semibold mb-1">Get the response</h3>
-                <p class="text-sm text-(--color-muted)">Receive the exact status code with JSON metadata</p>
-              </div>
-            </div>
-            <div class="flex items-start gap-4">
-              <div class="w-8 h-8 rounded-lg bg-blue-500/10 text-blue-600 dark:text-blue-400 flex items-center justify-center font-bold text-sm">3</div>
-              <div>
-                <h3 class="font-semibold mb-1">Customize</h3>
-                <p class="text-sm text-(--color-muted)">Add delays, custom headers, and more</p>
-              </div>
-            </div>
-          </div>
-          
-          <div class="mt-8">
-            <a 
-              href="/docs"
-              class="inline-flex items-center gap-2 text-blue-600 dark:text-blue-400 font-medium hover:underline"
-            >
-              View full documentation
-              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
-              </svg>
-            </a>
-          </div>
-        </div>
-        
-        <div class="relative">
-          <div class="absolute inset-0 bg-gradient-to-r from-blue-500 to-purple-600 rounded-2xl blur-2xl opacity-20"></div>
-          <div class="relative bg-(--color-card) rounded-xl border border-(--color-border) overflow-hidden shadow-sm">
-            <div class="flex items-center gap-2 px-4 py-3 border-b border-(--color-border) bg-(--color-card)">
-              <div class="w-3 h-3 rounded-full bg-red-500"></div>
-              <div class="w-3 h-3 rounded-full bg-yellow-500"></div>
-              <div class="w-3 h-3 rounded-full bg-green-500"></div>
-              <span class="ml-2 text-xs text-(--color-muted)">terminal</span>
-            </div>
-            <div class="p-4 overflow-x-auto">
-              <pre class="text-sm font-mono"><code>{quickStartCode}</code></pre>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-  
-  <!-- Featured Codes -->
-  <section class="py-16 border-t border-(--color-border)">
-    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-      <div class="flex items-center justify-between mb-8">
-        <h2 class="text-2xl font-bold">Popular Codes</h2>
-        <a href="/codes" class="text-blue-600 dark:text-blue-400 font-medium hover:underline flex items-center gap-1">
-          View all
-          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
-          </svg>
-        </a>
-      </div>
-      
-      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        {featuredCodes.map(code => code && (
-          <a 
-            href={`/codes/${code.code}`}
-            class="group p-5 rounded-xl border border-(--color-border) bg-(--color-card) shadow-sm dark:shadow-none hover:border-(--color-muted)/50 transition-all"
-          >
-            <div class="flex items-center gap-3 mb-2">
-              <span class={`text-2xl font-bold ${categoryConfig[code.category].color}`}>{code.code}</span>
-              <span class="text-xs px-2 py-0.5 rounded-full bg-(--color-code-bg) border border-(--color-border)">
-                {categoryConfig[code.category].label}
-              </span>
-            </div>
-            <h3 class="font-semibold mb-1 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">{code.name}</h3>
-            <p class="text-sm text-(--color-muted) line-clamp-2">{code.description}</p>
-          </a>
+      <div class="filters" role="group" aria-label="Filter status codes">
+        <button type="button" aria-pressed="true" data-filter="popular">
+          <svg width="16" height="16" viewBox="0 0 24 24" stroke="currentColor" stroke-linejoin="round" fill="none" stroke-width="2" aria-hidden="true"><path d="m12 2 3 6.5 7 .9-5.1 5 .9 7.1-5.8-3.3-6.2 3.3 1.1-7.1-5-5 7.1-.9z" /></svg>
+          Popular
+        </button>
+        {[1,2,3,4,5].map(family => (
+          <button type="button" data-filter={family} aria-pressed="false" title={Object.values(categoryConfig)[family - 1].label}>
+            <span data-family={family}></span>{family}xx
+          </button>
         ))}
       </div>
-    </div>
-  </section>
-  
-  <!-- Stats Section -->
-  <section class="py-16 border-t border-(--color-border) bg-(--color-card)">
-    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-      <div class="grid grid-cols-3 gap-8 text-center">
-        {stats.map(stat => (
-          <div>
-            <div class="text-3xl sm:text-4xl font-bold text-blue-600 dark:text-blue-400 mb-2">{stat.value}</div>
-            <div class="text-sm text-(--color-muted)">{stat.label}</div>
+      <p id="matches" class="sr-only" role="status"></p>
+      <div id="choices">
+        {codes.map(({code, name, description, category}) => (
+          <div class="choice" hidden={!popular.includes(code)} data-popular={popular.includes(code) ? 'yes' : 'no'} data-code={code} data-name={name} data-description={description}>
+            <button type="button" aria-pressed={code === 200 ? 'true' : 'false'}>
+              <span class="status" data-family={Math.floor(code/100)}>{code}</span>
+              <strong>{name}</strong>
+              <span class="category">{categoryConfig[category].label}</span>
+            </button>
+            <a href={'/codes/' + code} aria-label={'Open ' + code + ' ' + name}>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg>
+            </a>
           </div>
         ))}
       </div>
+      <div id="no-results" hidden>
+        <h3>No codes found</h3>
+        <p>Try a number like 404 or a name like “Not Found”.</p>
+        <button class="link">Clear search</button>
+      </div>
+    </section>
+    <div class="preview">
+      <TryIt code={getHTTPCode(200)!} showDetails />
     </div>
-  </section>
-  
+  </div>
   <Footer slot="footer" />
 </BaseLayout>
 
+<script>
+  import '../lib/explorer';
+</script>
+
 <style>
-  .line-clamp-2 {
-    display: -webkit-box;
-    -webkit-line-clamp: 2;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
+  .hero { background: var(--hero); border-bottom: 1px solid var(--color-border); position: relative; }
+  .hero::before { content: ''; position: absolute; inset: 0; background: radial-gradient(#8973cf55 1px,transparent 1.3px) 0 0/17px 17px; mask-image: radial-gradient(ellipse 41% 88% at 77% 55%,black,transparent); }
+  .hero-inner { display: grid; grid-template-columns: 55% 42%; gap: 3%; align-items: center; position: relative; padding-block: 28px; }
+  h1 { font-size: clamp(2.8rem, 4.8vw, 4.1rem); line-height: 1.08; letter-spacing: -.057em; }
+  .hero p { max-width: 40ch; text-wrap: balance; font-size: clamp(1.04rem, 1.45vw, 1.24rem); color: var(--color-muted); margin: 16px 0 26px; line-height: 1.55; }
+  form { max-width: 555px; }
+  .workbench { display: grid; grid-template-columns: 1.08fr 1fr; gap: 5%; align-items: start; padding-block: 46px 76px; }
+  .workbench > * { min-width: 0; }
+  .preview { position: sticky; top: 97px; }
+  .section-title, .filters, .filters button, .choice:not([hidden]), .choice button, .choice a { display: flex; align-items: center; }
+  .section-title { justify-content: space-between; gap: 12px; }
+  h2 { font-size: 1.75rem; letter-spacing: -.05em; }
+  .filters { gap: 7px; margin: 22px 0 16px; flex-wrap: wrap; }
+  .filters button { flex: 1; justify-content: center; gap: 7px; font-size: .9rem; font-weight: 650; padding: 9px; border: 1px solid var(--color-border); border-radius: 9px; }
+  .filters button:first-child { flex: 1.4; }
+  .filters button:hover, .choice:hover { background: var(--soft); }
+  .filters button[aria-pressed=true] { background: var(--tint); color: var(--accent); border-color: var(--search-border); }
+  .filters span { width: 8px; height: 8px; border-radius: 50%; background: var(--tone); }
+  .choice { border-bottom: 1px solid var(--color-border); padding: 1px 0; }
+  .choice:has([aria-pressed=true]) { background: var(--hero); box-shadow: inset 3px 0 var(--accent); border-radius: 6px; border-color: transparent; }
+  .choice button { flex: 1; gap: 16px; text-align: left; padding: 13px 0 13px 14px; }
+  .choice strong { font-size: 1.03rem; font-weight: 650; line-height: 1.3; }
+  .choice a { justify-content: center; width: 44px; align-self: stretch; color: var(--color-muted); }
+  .choice a:hover { color: var(--accent); background: var(--tint); border-radius: 7px; }
+  .category { margin-left: auto; color: var(--color-muted); font-size: .86rem; white-space: nowrap; }
+  #no-results { padding: 30px 0; }
+  #no-results p { color: var(--color-muted); margin: 10px 0; }
+  @media(max-width: 1050px) {
+    .workbench { gap: 3%; }
+    .filters button { padding: 9px 4px; gap: 5px; }
+    .category { display: none; }
+    .hero-inner { padding-block: 40px; }
+  }
+  @media(max-width: 900px) {
+    .workbench { grid-template-columns: 1fr; gap: 28px; padding-block: 32px 50px; }
+    .preview { position: static; }
+    #choices { max-height: 320px; overflow: auto; }
+    .category { display: inline; }
+    h1 { font-size: 4.9vw; }
+    .hero-inner { grid-template-columns: 59% 39%; gap: 2%; }
+  }
+  @media(max-width: 690px) {
+    .hero-inner { display: flex; flex-direction: column-reverse; text-align: center; padding: 12px 0 30px; gap: 12px; }
+    .hero-inner > div:first-child { width: 100%; }
+    .hero::before { mask-image: radial-gradient(ellipse 65% 46% at 50% 18%,black,transparent); }
+    form { margin: auto; }
+    h1 { font-size: clamp(1.85rem, 8.7vw, 2.65rem); }
+    .hero p { font-size: 1rem; margin: 10px auto 18px; }
+    .art { width: min(57vw, 240px); }
+    .section-title h2 { font-size: 1.4rem; }
+    .category { display: none; }
+    .filters { gap: 5px; margin: 16px 0 10px; }
+    .filters button { font-size: .84rem; min-height: 41px; }
+    .filters button:first-child { padding: 8px; }
+    .filters span, .filters svg { display: none; }
+    .choice button { gap: 11px; padding-left: 10px; }
   }
 </style>

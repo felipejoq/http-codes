@@ -1,0 +1,80 @@
+---
+interface Props { code?: number; }
+const { code = 200 } = Astro.props;
+// Reusable pixel glyphs for the selected HTTP status.
+const digits = [
+  'M0 0h5v7H0zM1 1v5h3V1z', 'M2 0h1v6h2v1H0V6h2V2H1V1h1z',
+  'M0 0h5v4H1v2h4v1H0V3h4V1H0z', 'M0 0h5v7H0V6h4V4H1V3h3V1H0z',
+  'M0 0h1v3h3V0h1v7H4V4H0z', 'M0 0h5v1H1v2h4v4H0V6h4V4H0z',
+  'M0 0h5v1H1v2h4v4H0zM1 4v2h3V4z', 'M0 0h5v3H4v1H3v3H2V4h1V3h1V1H0z',
+  'M0 0h5v7H0zM1 1v2h3V1zM1 4v2h3V4z', 'M0 0h5v7H0V6h4V4H0zM1 1v2h3V1z'
+];
+---
+<svg class="monitor" viewBox="0 0 164 112" fill="#2b2055" aria-hidden="true" shape-rendering="crispEdges">
+  <defs>
+    {digits.map((d,i) => <path id={'digit'+i} d={d} fill-rule="evenodd" />)}
+    <path id="spark" d="M5 0h2v3h2v2h3v2H9v2H7v3H5V9H3V7H0V5h3V3h2z"/>
+    <pattern id="keys" width="6" height="4" patternUnits="userSpaceOnUse">
+      <path d="M0 0h5v3H0z"/><path fill="#fcfaff" d="M0 0h4v2H0z"/>
+    </pattern>
+    <pattern id="scan" width="2" height="2" patternUnits="userSpaceOnUse">
+      <path fill="#8774fa" opacity=".11" d="M0 0h2v1H0z"/>
+    </pattern>
+  </defs>
+  <!-- Ground and peripheral cables -->
+  <path fill="#8d76ed" opacity=".24" d="M17 93h18V82h80v4h22v4h13v6h-9v5h-24v3H97v4H29v-3H15v-7H8v-3h9z"/>
+  <path d="M113 71h16v-4h9v3h4v7h-4v3h-12v4h-3v6h-3v-8h3v-5h14v-2h2v-4h-3v-1h-6v4h-17zM39 73H26v3h-5v7h4v3h12v-3H26v-2h-2v-4h3v-1h12z"/>
+  <!-- Case depth, recessed drive and feet -->
+  <path d="M39 16h9v-3h9v-3h10V7h47v3h5v3h5v57h-4v4h-4v7h-7v4h-9v4H38v-3h-4v-9h-3V22h3v-4h5z"/>
+  <path fill="#a391fb" d="M96 18h12v-3h11v2h2v52h-5v3h-5v2h-6v5h-9z"/>
+  <path fill="#7460c8" d="M106 68h6v-3h5V19h4v49h-4v4h-7v3h-4z"/>
+  <path fill="#51408d" d="M110 51h2v13h-2zm4-2h2v13h-2zm4-2h2v13h-2z"/>
+  <path fill="#e1dafe" d="M43 18v-1h8v-2h8v-3h9v-2h44v2h5v3h-7v2h-7v3H43z"/>
+  <path fill="#b8a8fe" d="M67 13h33v1H67zm-7 2h33v1H60z"/>
+  <path fill="#7360bd" d="M102 79h6v-2h5v3h-5v2h-6z"/>
+  <path fill="#a28bea" d="M39 79h60v7H39z"/>
+  <!-- Faceplate and stepped bevel -->
+  <path fill="#ddd6ff" d="M38 19h63v3h4v52h-3v3H37v-3h-3V24h2v-3h2z"/>
+  <path fill="#fff" d="M38 19h61v2H39v2h-3v48h-2V24h2v-3h2z"/>
+  <path fill="#ac9af7" d="M102 23h3v51h-3v3H37v-3h63v-2h2z"/>
+  <path fill="#9381d7" d="M42 24h54v2h3v36h-3v3H41v-3h-2V27h3z"/>
+  <path fill="#fcfaff" d="M41 62h55V28h3v34h-3v3H41z"/>
+  <path d="M44 26h49v2h3v32h-3v2H44v-2h-3V29h3z"/>
+  <path fill="#252345" d="M46 29h45v2h2v27h-2v2H46v-2h-2V31h2z"/>
+  <path fill="url(#scan)" d="M43 30h51v29H43z"/>
+  <path fill="#4e4a7e" d="M46 30h10v1h-7v2h-2v5h-2v-6h1z"/>
+  <!-- Expression and selected code -->
+  <g fill="#76f7cb">
+    <path d="M56 36h4v6h-4zm21 0h4v6h-4z"/>
+    <path id="smile" transform={code >= 400 ? 'translate(0 84) scale(1 -1)' : undefined} d="M64 40h2v2h5v-2h2v3h-2v1h-5v-1h-2z"/>
+    <path fill="#ff9fcb" d="M52 42h5v2h-5zm28 0h5v2h-5z"/>
+    <g id="digits" transform={code === 200 ? 'translate(51 49)' : 'translate(60 49)'}>
+      {String(code).split('').map((n,i) => <use href={'#digit'+n} x={i*7} />)}
+      <g id="ok" transform="translate(2 0)" style={code === 200 ? '' : 'display:none'}>
+        <use href="#digit0" x="22" /><path d="M29 0h1v3h1V2h1V1h1V0h1v2h-1v1h-1v1h1v1h1v2h-1V6h-1V5h-1V4h-1v3h-1z"/>
+      </g>
+    </g>
+  </g>
+  <path d="M42 68h3v3h-3zm5 0h3v3h-3zm25 0h24v3H72z"/>
+  <path fill="#78e8ae" d="M42 68h2v2h-2z"/><path fill="#ff997f" d="M47 68h2v2h-2z"/>
+  <path fill="#7466ad" d="M75 69h18v1H75z"/>
+  <!-- Keyboard and mouse -->
+  <path d="M28 83h67v3h4v3h3v3h3v3h3v7h-3v2H18v-2h-3v-7h3v-3h3v-3h3v-3h4z"/>
+  <path fill="#9983e0" d="M18 96h87v5H18z"/>
+  <path fill="#e1dcff" d="M29 85h65v3h3v3h3v3h3v2h2v2H18v-3h3v-3h3v-3h3v-2h2z"/>
+  <path fill="url(#keys)" d="M30 87h63v3h3v3h3v3H24v-3h3v-3h3z"/>
+  <path d="M43 93h29v3H43z"/><path fill="white" d="M43 93h29v2H43z"/>
+  <path fill="#8057ef" d="M85 90h10v2H85zm-61 3h9v2h-9z"/>
+  <path d="M117 86h10v2h3v3h3v8h-3v2h-14v-2h-3v-9h2v-2h2z"/>
+  <path fill="#a595f6" d="M117 89h9v2h3v2h2v5h-14v-2h-2v-5h2z"/>
+  <path fill="#f2edff" d="M118 88h6v2h3v3h1v3h-10v-2h-2v-4h2z"/>
+  <path d="M120 88h2v4h-2z"/>
+  <use href="#spark" x="11" y="36" fill="#926afe"/>
+  <use href="#spark" x="136" y="19" fill="#ffac48"/>
+  <use href="#spark" transform="translate(144 49) scale(.64)" fill="#8466ea"/>
+  <use href="#spark" transform="translate(25 9) scale(.55)" fill="#ffac48"/>
+  <path fill="#8364e9" d="M7 64h4v-4h2v4h4v2h-4v4h-2v-4H7zM127 7h3v3h-3z"/>
+</svg>
+<style>
+  svg { display: block; width: 100%; max-width: 480px; margin: auto; }
+</style>

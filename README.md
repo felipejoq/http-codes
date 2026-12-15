@@ -405,6 +405,10 @@ npm run check
 npm test
 npm audit
 
+# Run browser tests
+npx playwright install chromium
+npm run test:ui
+
 # Serve the build locally
 npm start
 ```

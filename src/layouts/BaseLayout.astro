@@ -53,7 +53,9 @@ const fullImage = image.startsWith('http') ? image : `${siteUrl}${image}`;
   <!-- Theme detection -->
   <script is:inline>
     (function() {
-      const theme = localStorage.getItem('theme') || 
+      let preference;
+      try { preference = localStorage.getItem('theme'); } catch {}
+      const theme = preference ||
         (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
       document.documentElement.classList.toggle('dark', theme === 'dark');
     })();
@@ -74,15 +76,14 @@ const fullImage = image.startsWith('http') ? image : `${siteUrl}${image}`;
   })} />
 </head>
 <body class="min-h-screen flex flex-col antialiased">
+  <a href="#main" class="skip">Skip to content</a>
   <slot name="header" />
   
-  <main class="flex-1">
+  <main id="main" class="flex-1 min-w-0">
     <slot />
   </main>
   
   <slot name="footer" />
   
-  <!-- Toast container -->
-  <div id="toast-container" class="fixed top-4 right-4 z-50 flex flex-col gap-2"></div>
 </body>
 </html>

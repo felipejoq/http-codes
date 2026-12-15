@@ -1,42 +1,23 @@
 ---
-import { categoryConfig, type HTTPCode } from '../data/http-codes';
-
-interface Props {
-  code: HTTPCode;
-  showDescription?: boolean;
-}
-
-const { code, showDescription = true } = Astro.props;
-const config = categoryConfig[code.category];
+import type { HTTPCode } from '../data/http-codes';
+interface Props { code: HTTPCode; }
+const { code } = Astro.props;
 ---
-
-<a 
-  href={`/codes/${code.code}`}
-  class="code-card block rounded-xl border border-(--color-border) bg-(--color-card) p-5 hover:border-(--color-border)"
->
-  <div class="flex items-start gap-4">
-    <div class={`flex-shrink-0 w-16 h-16 rounded-lg ${config.bgColor} ${config.borderColor} border flex items-center justify-center`}>
-      <span class={`text-2xl font-bold ${config.color}`}>{code.code}</span>
+<div class="code-item">
+  <a href={'/codes/' + code.code}>
+    <span class="status" data-family={Math.floor(code.code / 100)}>{code.code}</span>{' '}
+    <div>
+      <h3>{code.name}</h3>
+      <p>{code.description}</p>
     </div>
-    <div class="flex-1 min-w-0">
-      <div class="flex items-center gap-2 mb-1">
-        <h3 class="font-semibold text-lg truncate">{code.name}</h3>
-        <span class={`text-xs px-2 py-0.5 rounded-full ${config.bgColor} ${config.color} border ${config.borderColor}`}>
-          {config.label}
-        </span>
-      </div>
-      {showDescription && (
-        <p class="text-sm text-(--color-muted) line-clamp-2">{code.description}</p>
-      )}
-    </div>
-  </div>
-</a>
-
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+  </a>
+</div>
 <style>
-  .line-clamp-2 {
-    display: -webkit-box;
-    -webkit-line-clamp: 2;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-  }
+  a { display: grid; grid-template-columns: auto 1fr auto; align-items: start; gap: clamp(10px,2vw,24px); padding: 21px 5px; border-bottom: 1px solid var(--color-border); }
+  a:hover { background: var(--soft); }
+  h3 { font-size: 1.17rem; padding-block: 4px 7px; }
+  p { max-width: 72ch; color: var(--color-muted); font-size: .96rem; }
+  svg { margin-top: 7px; color: var(--color-muted); }
+  @media (max-width: 520px) { .status { font-size: .95rem; padding: 5px 7px; } a { padding-inline: 0; } }
 </style>
