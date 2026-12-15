@@ -13,7 +13,7 @@
 [![Astro](https://img.shields.io/badge/Astro-7.5-BC52EE?style=flat-square&logo=astro&logoColor=white)](https://astro.build)
 [![Tailwind](https://img.shields.io/badge/Tailwind-4.3-38BDF8?style=flat-square&logo=tailwindcss&logoColor=white)](https://tailwindcss.com)
 [![TypeScript](https://img.shields.io/badge/TypeScript-6.0-3178C6?style=flat-square&logo=typescript&logoColor=white)](https://typescriptlang.org)
-[![Node.js](https://img.shields.io/badge/Node.js-22.24-339933?style=flat-square&logo=node.js&logoColor=white)](https://nodejs.org)
+[![Node.js](https://img.shields.io/badge/Node.js-26.15-339933?style=flat-square&logo=node.js&logoColor=white)](https://nodejs.org)
 
 <br>
 
@@ -381,7 +381,7 @@ for your deployment. The API requires the Node server alongside the static pages
 
 ### 📋 Prerequisites
 
-- Node.js >= 22.23.4 (tested with 22.24.0)
+- Node.js 26.15.0 (see `.nvmrc` and `.node-version`)
 - npm >= 10
 
 ### 🔧 Local Development
@@ -390,6 +390,9 @@ for your deployment. The API requires the Node server alongside the static pages
 # Clone repository
 git clone https://github.com/felipejoq/http-codes.git
 cd http-codes
+
+# Use the project runtime (run nvm install first if needed)
+nvm use
 
 # Install locked dependencies
 npm ci
@@ -419,7 +422,7 @@ Recheck both overrides when upgrading those packages.
 | **Styling** | [Tailwind CSS](https://tailwindcss.com) v4 | Utility-first CSS |
 | **Language** | [TypeScript](https://typescriptlang.org) | Type safety |
 | **Adapter** | [@astrojs/node](https://docs.astro.build/en/guides/integrations-guide/node/) | Node.js deployment |
-| **Runtime** | Node.js >= 22.23.4 | Server runtime |
+| **Runtime** | Node.js 26.15.0 | Server runtime |
 | **Platform** | [Dokploy](https://dokploy.com) / [Railpack](https://railpack.com) | Container deployment |
 
 ### 📁 Project Structure
