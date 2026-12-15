@@ -72,14 +72,10 @@ const { code } = Astro.props;
       const res = await fetch(`/http/${code}?no_redirect`);
       const latency = Math.round(performance.now() - start);
       
-      let body;
       const contentType = res.headers.get('content-type');
-      if (contentType?.includes('application/json')) {
-        body = await res.json();
-      } else {
-        body = await res.text();
-      }
-      
+      const text = await res.text();
+      const body = text && contentType?.includes('application/json') ? JSON.parse(text) : text;
+
       const headers = Object.fromEntries(res.headers.entries());
       const originalStatus = res.headers.get('x-original-status');
 

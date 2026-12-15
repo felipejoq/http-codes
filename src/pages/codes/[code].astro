@@ -6,7 +6,7 @@ import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
 import TryIt from '../../components/TryIt.astro';
 import CopyButton from '../../components/CopyButton.astro';
-import { getHTTPCode, categoryConfig, getRelatedCodes, httpCodes } from '../../data/http-codes';
+import { categoryConfig, getRelatedCodes, httpCodes } from '../../data/http-codes';
 
 export function getStaticPaths() {
   return httpCodes.map(code => ({
@@ -185,7 +185,7 @@ const curlExample = `curl -i ${apiUrl}`;
               href={`/codes/${related.code}`}
               class={`px-4 py-2 rounded-lg ${categoryConfig[related.category].bgColor} ${categoryConfig[related.category].borderColor} border hover:opacity-80 transition-opacity`}
             >
-              <span class={`font-bold ${categoryConfig[related.category].color}`}>{related.code}</span>
+              <span class={`font-bold ${categoryConfig[related.category].color}`}>{related.code}</span>{' '}
               <span class="text-sm text-(--color-muted) ml-2">{related.name}</span>
             </a>
           ))}
