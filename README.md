@@ -113,7 +113,7 @@ To test your client's handling of a 429 without exhausting the quota, request
 
 ## Run locally
 
-Use Node.js **26.15.0** and npm. With nvm, `nvm install` reads the version from
+Use Node.js **26.15.1** and npm. With nvm, `nvm install` reads the version from
 [`.nvmrc`](.nvmrc). If you already have that version, use `nvm use`.
 
 ```sh
